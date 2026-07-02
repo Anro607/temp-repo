@@ -10,7 +10,7 @@
 <body>
   <header>
     <h1>롤20 COC 커스텀 시트 헬퍼</h1>
-    <p>좌측 미리보기는 실제 시트와 다릅니다. 꼭 실제 적용 모습을 확인하며 작업해주세요!</p>
+    <p>각 선택자별 배경색·배경이미지·외곽선·radius·글자색을 조절하면 미리보기와 오른쪽 CSS가 실시간으로 갱신됩니다.</p>
   </header>
 
   <p id="liveSyncNote">⚠ 미리보기와의 실시간 연동에 실패했습니다. 브라우저가 로컬 파일 간 접근을 차단하고 있을 수 있습니다 (로컬 서버로 열면 해결됩니다).</p>
@@ -20,26 +20,26 @@
   <div id="app">
     <div class="col-left">
       <div class="card">
-        <h2>① 주사위 문양</h2>
+        <h2>① 다이스/액션 아이콘 폰트</h2>
         <p class="desc">dicefont, pictos 아이콘 종류는 <a href="https://wiki.roll20.net/CSS_Wizardry#Icon_Fonts">해당 링크</a>에 잘 정리되어 있습니다. <br>(별개로 커스텀 시트 제작법을 공부하기 좋은 사이트입니다.)<br>상기한 두 폰트는 미리보기가 아닌 실제 롤20 시트로 확인해주세요.</p>
         <div class="field">
           <label>폰트</label>
           <select data-path="beforeFont">
             <option value="Arial, Helvetica, sans-serif">Arial</option>
-            <option value="'Noto Serif KR', serif">Noto Serif KR</option>
+            <option value="'Noto Serif KR', sserif">Noto Serif KR</option>
             <option value="dicefontd20">dicefontd20</option>
             <option value="pictos">pictos</option>
           </select>
         </div>
         <div class="field">
-          <label>아이콘</label>
+          <label>아이콘 문자 (content)</label>
           <input type="text" data-path="beforeContent" maxlength="4" value="★">
-          <p class="note">※ dicefont와 pictos는 해당 폰트의 코드 문자를 입력하세요. (예: 롤20 coc 시트 기본값은 dicefontd20, t)</p>
+          <p class="note">※ dicefont와 pictos는 해당 폰트의 코드 문자를 입력하세요. (롤20 기본: dicefontd20, t)</p>
         </div>
       </div>
 
       <div class="card">
-        <h2>② 시트 배경</h2>
+        <h2>② 시트 배경 (.charsheet)</h2>
         <p class="desc">캐릭터 시트 전체의 배경/테두리/기본 글자색입니다.</p>
         <div class="field">
           <label>배경색</label>
@@ -932,7 +932,7 @@
 
       parts.push(`.charsheet button[type=roll].sheet-new-roll{   /* normal dice*/
     color: ${s.normalRoll.fontColor} !important;
-    background-image: none !important;
+    background-image: none; !important;
     background-color: ${s.normalRoll.bgColor} !important;
     border: ${s.normalRoll.borderWidth}px ${s.normalRoll.borderStyle} ${s.normalRoll.borderColor} !important;
     ${radiusCSS(s.normalRoll.radius)}
@@ -986,12 +986,12 @@
 }`);
 
       parts.push(`.charsheet input[type="checkbox"]{    /* 체크박스 */
-    width: 1rem !important;
-    height: 1rem !important;
+    width: 1rem;
+    height: 1rem;
     border-radius: ${s.checkbox.radius}px !important;
-    border: 1px solid ${s.input.borderColor} !important;
+    border: 1px solid #999;
     appearance: ${s.checkbox.appearance} !important;
-    cursor: pointer !important;
+    cursor: pointer;
 }
 .charsheet input[type="checkbox"]:checked {
     background-color: ${s.checkbox.bgColor} !important;
